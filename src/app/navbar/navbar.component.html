@@ -1,0 +1,19 @@
+<nav class="navbar">
+  <div class="nav-left">
+    <img src="assets/logoecom.jpg" alt="ShopEasy" class="logo" />
+    <span class="brand-name">ShopEasy</span>
+  </div>
+
+  <!-- Hamburger button for mobile -->
+  <button class="hamburger" (click)="toggleMenu()">☰</button>
+
+  <ul [class.open]="menuOpen" class="nav-links">
+
+    <li><a routerLink="/cart">🛒 Cart({{ cartService.getItemCount() }})</a></li>
+    <li *ngIf="userName">👤 {{ userName }}</li>
+    <li>
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </li>
+  </ul>
+</nav>
+
