@@ -21,16 +21,13 @@ export class HomeComponent implements OnInit {
     }
   }
 
-  products =[
-    {name:'Product 1', description:'Description 1', price:100, image:'assets/Products/phone.jpg'},
-    {name:'Product 2', description:'Description 2', price:200, image:'assets/Products/laptop.jpg'},
-    {name:'Product 3', description:'Description 3', price:300, image:'assets/Products/mac.jpg'},
-    {name:'Product 4', description:'Description 4', price:300, image:'assets/Products/tab.jpg'},
-    {name:'Product 4', description:'Description 4', price:300, image:'assets/Products/led.jpg'}
-    
-  ];
-
-
+ products = [
+  { id: 1, name: 'Product 1', description: 'Description 1', price: 100, image: 'assets/Products/phone.jpg' },
+  { id: 2, name: 'Product 2', description: 'Description 2', price: 200, image: 'assets/Products/laptop.jpg' },
+  { id: 3, name: 'Product 3', description: 'Description 3', price: 300, image: 'assets/Products/mac.jpg' },
+  { id: 4, name: 'Product 4', description: 'Description 4', price: 300, image: 'assets/Products/tab.jpg' },
+  { id: 5, name: 'Product 5', description: 'Description 5', price: 400, image: 'assets/Products/led.jpg' }
+];
 
   addToCart(product: any) {
     this.cartService.addToCart(product);

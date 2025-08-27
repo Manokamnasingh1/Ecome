@@ -1,22 +1,88 @@
 <app-navbar></app-navbar>
-<div class="cart-container">
+
+<div class="cart-checkout-container">
+  <!-- CART SECTION -->
+  <div class="cart-container" *ngIf="!orderPlaced && cartItems.length > 0">
     <h3>Your Shopping Cart</h3>
+
     <div *ngIf="cartItems.length === 0">
       <p>Your cart is empty.</p>
     </div>
- 
-    <div class="cart-item" *ngFor="let item of cartItems">
+
+    <div *ngFor="let item of cartItems" class="cart-item">
+      <!-- Product Image -->
       <div class="cart-item-image">
         <img [src]="item.image" alt="{{ item.name }}" />
       </div>
-      <div class="cart-item-details">
+
+      <!-- Product Info -->
+      <div class="cart-item-info">
         <h2>{{ item.name }}</h2>
-        <p>Price: ₹{{ item.price | currency }}</p>
-        <p>Quantity: {{ item.quantity }}</p>
-        <p>Total: ₹{{ item.price * item.quantity | currency }}</p>
-        
+        <p>{{ item.description }}</p>
       </div>
-      <div class="cart-item-actions">
-        
+
+      <!-- Quantity -->
+      <div class="cart-item-quantity">
+        <button (click)="decrease(item.id)">-</button>
+        <span>{{ item.quantity }}</span>
+        <button (click)="increase(item.id)">+</button>
+      </div>
+
+      <!-- Price -->
+      <div class="cart-item-price">₹{{ item.price }}</div>
+
+      <!-- Remove -->
+      <div class="cart-item-remove">
+        <button (click)="remove(item.id)">Remove</button>
       </div>
     </div>
+
+    <!-- Cart Summary -->
+    <div class="cart-summary" *ngIf="cartItems.length > 0">
+      <h3>Grand Total: ₹{{ getGrandTotal() }}</h3>
+      <button (click)="clearCart()">Clear Cart</button>
+    </div>
+  </div>
+  <!-- EMPTY CART MESSAGE -->
+  <div *ngIf="cartItems.length === 0 && !orderPlaced" class="empty-cart">
+    <h3>Your cart is empty 😔</h3>
+  </div>
+
+  <!-- CHECKOUT FORM -->
+  <div class="checkout-container" *ngIf="cartItems.length > 0 && !orderPlaced">
+    <h3>Checkout</h3>
+    <form #checkoutForm="ngForm" (ngSubmit)="placeOrder()">
+      <label>Name</label>
+      <input type="text" [(ngModel)]="checkoutData.name" name="name" required #name="ngModel" />
+      <div *ngIf="name.invalid && name.touched" class="error">Name is required.</div>
+
+      <label>Address</label>
+      <input type="text" [(ngModel)]="checkoutData.address" name="address" required #address="ngModel" />
+      <div *ngIf="address.invalid && address.touched" class="error">Address is required.</div>
+
+      <label>Payment Method</label>
+      <select [(ngModel)]="checkoutData.payment" name="payment" required #payment="ngModel">
+        <option value="">Select Payment</option>
+        <option value="Credit Card">Credit Card</option>
+        <option value="Debit Card">Debit Card</option>
+        <option value="UPI">UPI</option>
+      </select>
+      <div *ngIf="payment.invalid && payment.touched" class="error">Payment method is required.</div>
+
+      <button type="submit" [disabled]="checkoutForm.invalid">Place Order</button>
+    </form>
+  </div>
+
+  <!-- ORDER CONFIRMATION -->
+  <div *ngIf="orderPlaced" class="order-confirmation">
+    <h2>🎉 Order Placed Successfully!</h2>
+    <p>Thank you for shopping with us.</p>
+  </div>
+</div>
+
+
+
+
+
+
+
